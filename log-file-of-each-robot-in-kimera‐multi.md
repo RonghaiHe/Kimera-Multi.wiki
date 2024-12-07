@@ -4,7 +4,7 @@ Created in `createIterationLog` in the case of `REQUEST_POSE_GRAPH` in `commandC
 Every time when the optimization is executed in `runOnceSynchronous` by `ready` is set to `true`, `log_iterate` is called to log:
 - `robot_id`: ID of current robot
 - `cluster_id`: Cluster of current robot belongs to
-- ` num_active_robots`: Numbers of Active robots(can connect to the cluster)
+- `num_active_robots`: Numbers of Active robots(can connect to the cluster)
 - `iteration`: numbers of global iteration
 - `num_poses`: number of poses of this robot
 - `bytes_received`: total bytes received
@@ -22,7 +22,7 @@ Created in `saveSortedPosesToFile` (`savePosesToFile` originally) in `logTimerCa
 Output the timestamps, translation and rotation (quaternion form) of keyframes every 10 seconds if variable `backend_update_count_` > 0.
 
 # kimera_distributed_keyframes.csv
-Created in `saveSubmapAtlas` to output the poses of all keyframes in their respective submaps.
+Created in `saveSubmapAtlas` called by `logTimerCallback` to output the poses of all keyframes in their respective submaps every 10 seconds.
 - `keyframe_stamp_ns`: timestamp of KF
 - `keyframe_id`: ID of KF
 - `submap_id`: ID of submaps
@@ -30,7 +30,7 @@ Created in `saveSubmapAtlas` to output the poses of all keyframes in their respe
 - `tx,ty,tz`: translation
 
 # kimera_distributed_submaps.csv
-Created in `saveSubmapAtlas` to output the poses of all submaps in the robot's odometry frame.
+Created in `saveSubmapAtlas` called by `logTimerCallback` to output the poses of all submaps in the robot's odometry frame every 10 seconds.
 - `submap_stamp_ns`: timestamp of submap
 - `submap_id`: ID of submap
 - `qx,qy,qz,qw`: rotation
@@ -39,7 +39,7 @@ Created in `saveSubmapAtlas` to output the poses of all submaps in the robot's o
 # lcd_log.csv
 Created in `createdLogFiles` called by `DistributedLoopClosure::initialize` if run online and `config.log_output_` is set true. This file is to log loop closure statistics.
 
-`LogLcdStat` is called by `logTimerCallback` every 10 seconds to log:
+`logLcdStat` is called by `logTimerCallback` every 10 seconds to log:
 
 - `stamp_ns`: Current timestamp in `Kimera-Multi`
 - `bow_matches`: The number of Matching BoW
@@ -57,7 +57,7 @@ Created in `createdLogFiles` called by `DistributedLoopClosure::initialize` if r
 # loop_closure.csv
 Created in `createdLogFiles` called by `DistributedLoopClosure::initialize` if run online and `config.log_output_` is set true. This file is to log inter-robot loop closures.
 
-`logLoopClosure` is called in `DistributedLoopClosure::processLocalPoseGraph`(For intra-robot) and `DistributedLoopClosure::verifyLoopSpin`(For inter-robot) to log:
+`logLoopClosure` is called in `DistributedLoopClosure::processLocalPoseGraph`(For intra-robot, called in `localPoseGraphCallback` called by `/{robot_name}/kimera_vio_ros/pose_graph_incremental`) and `DistributedLoopClosure::verifyLoopSpin`(For inter-robot, called in thread with `runVerification` if `queued_lc_` isn't empty) to log:
 
 - `robot1`: ID of robot as source in the loop closure
 - `pose1`: KF of robot as source in the loop closure
@@ -75,7 +75,7 @@ Created in `createdLogFiles` called by `DistributedLoopClosure::initialize` if r
 # odometry_poses.csv
 Created in `createdLogFiles` called by `DistributedLoopClosure::initialize` if run online and `config.log_output_` is set true. This file is to log received odometry poses from VIO.
 
-`logOdometryPose` is called in `processLocalPoseGraph` to log:
+`logOdometryPose` is called in `processLocalPoseGraph` called in `localPoseGraphCallback` called by `/{robot_name}/kimera_vio_ros/pose_graph_incremental` to log:
 
 - `stamp_ns`: timestamp of received message
 - `robot_index`: My ID of robot
