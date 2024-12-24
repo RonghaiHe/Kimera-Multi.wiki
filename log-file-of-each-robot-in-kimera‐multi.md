@@ -73,7 +73,7 @@ Created in `createdLogFiles` called by `DistributedLoopClosure::initialize` if r
 `closeLogFiles` closes this file. (No use)
 
 # odometry_poses.csv
-Created in `createdLogFiles` called by `DistributedLoopClosure::initialize` if run online and `config.log_output_` is set true. This file is to log received odometry poses from VIO.
+Created in `createdLogFiles` called by `DistributedLoopClosure::initialize` if run online and `config.log_output_` is set true. This file is to log received odometry poses of **keyframes** from VIO.
 
 `logOdometryPose` is called in `processLocalPoseGraph` called in `localPoseGraphCallback` called by `/{robot_name}/kimera_vio_ros/pose_graph_incremental` to log:
 
