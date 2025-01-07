@@ -54,11 +54,5 @@ These files focus on backend optimization-related data, including timing, key fa
 
 ---
 
-## **5. Algorithm and Model Optimization**
-These files store key data used in intelligent algorithms or optimization strategies.
-
-### **5.1 `output_smartFactors.csv`**
-- **Purpose**: Records critical factors used in intelligent algorithms or optimization strategies.
-- **Role**: Impacts algorithm performance and model accuracy, providing insights for further improvements.
 
 
