@@ -10,10 +10,11 @@ When the backend_status is set to true, the input parameter BackendInput& input 
 - When the BackendState is Bootstrap, call the initializeBackend (input) method to complete the initialization of the backend, and the backend_status will be set to true. 
 - When the BackendState is Nominal, call the addVisualInertialStateAndOptimize (input) method to process the Visual Inertial Odometry (VIO) data, and determine whether the backend_status should be set to true according to the optimization results. 
 
-### **1.1 `traj_pgo.csv`**
-
+### **1.2 `traj_pgo.csv`**
+The logOptimizedTraj method is called to receive the lcd_output parameter. Then, the output_traj_ object, which has been initialized in the constructor LoopClosureDetectorLogger(), is used to output the traj_pgo.csv file.
 - **x, y, z**: Position
 - **qw, qx, qy, qz**: Orientation (Rotation)
+- **timestamp_kf**: timestamp corresponding to the Key Frame
 
 
 ---
