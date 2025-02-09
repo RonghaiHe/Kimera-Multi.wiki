@@ -38,8 +38,17 @@ Initialized in construction function: `LoopClosureDetectorLogger`, then in funct
 - `x,y,z,qw,qx,qy,qz`: Relative pose from match to query
 
 # trajectory
+`TUM` format: `x y z qx qy qz qw`
 ## `traj_pgo.csv`
 Initialized in construction function: `LoopClosureDetectorLogger`, then in function `logOptimizedTraj` called by `logLCDResult` call by `logDebugInfo` (if `logger_` is set to true) called by `LoopClosureDetector::spinOnce`, it logs **trajectory after PGO** :
 
 - `#timestamp_kf`: Timestamps of KF
-- `x,y,z,qw,qx,qy,qz`: Poses# ## ### 
+- `x,y,z,qw,qx,qy,qz`: Poses
+
+## `traj_vio.csv`
+Initialized in construction function: `BackendLogger`,  then in function `logBackendResultsCSV` called by `logBackendOutput` call by `VioBackend::spinOnce` (if `logger_` is set to true), it logs **trajectory after backend optimization** :
+
+- `#timestamp`: Timestamp of states
+- `x,y,z,qw,qx,qy,qz`: Poses
+- `vx,vy,vz`： velocity
+- `bgx,bgy,bgz,bax,bay,baz`: Bias of IMU
